@@ -1,0 +1,30 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local tooling and test artifacts
+.playwright-cli/
+playwright-report/
+test-results/
+coverage/
+
+# Dependencies and generated output (future-proofing)
+node_modules/
+dist/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Local project notes and original private backup
+PROJECT_CONTEXT.md
+marvin-fitness-pwa.zip
+
+# Logs
+*.log
+npm-debug.log*

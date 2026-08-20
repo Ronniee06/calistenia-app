@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d15" />
+  <meta name="description" content="Plan personal de calistenia, alimentación y progreso." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Calistenia App</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MI PLAN PERSONAL</p>
+        <h1>Hoy, <span id="todayLabel">miércoles</span></h1>
+      </div>
+      <button class="avatar" aria-label="Abrir perfil">M</button>
+    </header>
+
+    <main id="appContent">
+      <section class="screen active" data-screen="hoy">
+        <div class="hero-card">
+          <div>
+            <span class="pill">OBJETIVO</span>
+            <h2>Más músculo. Menos grasa. Más constancia.</h2>
+            <p>Entrena, come bien y registra tu progreso sin obsesionarte con el número de la báscula.</p>
+          </div>
+          <div class="hero-stats">
+            <div><strong>69,8</strong><span>kg inicio</span></div>
+            <div><strong>20</strong><span>flexiones</span></div>
+            <div><strong>3</strong><span>comidas/día</span></div>
+          </div>
+        </div>
+
+        <section class="section-block">
+          <div class="section-title-row">
+            <div><p class="eyebrow">ENTRENAMIENTO DE HOY</p><h3 id="todayWorkoutTitle">Cargando…</h3></div>
+            <span id="todayWorkoutBadge" class="status-badge">HOY</span>
+          </div>
+          <div id="todayWorkoutList" class="check-list"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-title-row">
+            <div><p class="eyebrow">ALIMENTACIÓN</p><h3>3 comidas</h3></div>
+            <span class="muted">≈ 2.000–2.150 kcal</span>
+          </div>
+          <div id="todayMeals" class="meal-grid"></div>
+        </section>
+
+        <section class="section-block water-card">
+          <div>
+            <p class="eyebrow">HIDRATACIÓN</p>
+            <h3>Agua primero 💧</h3>
+            <p class="muted">Aquarius o Nestea pueden entrar ocasionalmente; para diario, prioriza agua.</p>
+          </div>
+          <div class="water-counter">
+            <button id="waterMinus">−</button>
+            <strong id="waterValue">0</strong>
+            <span>vasos</span>
+            <button id="waterPlus">+</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="semana">
+        <div class="section-title-row page-heading">
+          <div><p class="eyebrow">PLAN SEMANAL</p><h2>Tu semana</h2></div>
+        </div>
+        <div id="weekCards" class="week-grid"></div>
+      </section>
+
+      <section class="screen" data-screen="comidas">
+        <div class="section-title-row page-heading">
+          <div><p class="eyebrow">ALIMENTACIÓN</p><h2>3 comidas al día</h2></div>
+        </div>
+        <div class="nutrition-note">
+          <strong>Base:</strong> proteína en cada comida + verduras/fruta + carbohidrato ajustado al entrenamiento. Sin champiñones ni marisco.
+        </div>
+        <div id="mealPlanner" class="meal-planner"></div>
+      </section>
+
+      <section class="screen" data-screen="progreso">
+        <div class="section-title-row page-heading">
+          <div><p class="eyebrow">PROGRESO</p><h2>Registra tus avances</h2></div>
+        </div>
+
+        <form id="progressForm" class="progress-form">
+          <label>Fecha<input type="date" id="progressDate" required></label>
+          <label>Peso (kg)<input type="number" id="progressWeight" step="0.1" min="40" max="200" placeholder="69.8"></label>
+          <label>Cintura (cm)<input type="number" id="progressWaist" step="0.1" min="40" max="200" placeholder="Ej. 82"></label>
+          <label>Flexiones máximas<input type="number" id="progressPushups" min="0" max="200" placeholder="20"></label>
+          <label>Dominadas máximas<input type="number" id="progressPullups" min="0" max="100" placeholder="0"></label>
+          <button type="submit" class="primary-btn">Guardar registro</button>
+        </form>
+
+        <div class="mini-stats" id="latestStats"></div>
+        <div id="progressHistory" class="history-list"></div>
+      </section>
+
+      <section class="screen" data-screen="perfil">
+        <div class="section-title-row page-heading">
+          <div><p class="eyebrow">PERFIL</p><h2>Tu punto de partida</h2></div>
+        </div>
+        <div class="profile-card">
+          <div class="profile-row"><span>Edad</span><strong>25 años</strong></div>
+          <div class="profile-row"><span>Altura</span><strong>170 cm</strong></div>
+          <div class="profile-row"><span>Peso inicial</span><strong>69,8 kg</strong></div>
+          <div class="profile-row"><span>Flexiones actuales</span><strong>20 aprox.</strong></div>
+          <div class="profile-row"><span>Entrenador personal</span><strong>Lunes y miércoles · 17:30–18:30</strong></div>
+          <div class="profile-row"><span>Bebida principal</span><strong>Agua</strong></div>
+          <div class="profile-row"><span>No te gustan</span><strong>Champiñones y marisco</strong></div>
+        </div>
+        <div class="install-card">
+          <h3>Instalar como app</h3>
+          <p>Abrir desde Chrome en Android → menú ⋮ → <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</p>
+          <button id="installBtn" class="secondary-btn" hidden>Instalar PWA</button>
+        </div>
+        <p class="disclaimer">Este plan es general y no sustituye una valoración médica o nutricional individual. Ajusta o para si aparece dolor, mareo o molestias anormales.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-target="hoy"><span>⌂</span><small>Hoy</small></button>
+      <button class="nav-btn" data-target="semana"><span>▦</span><small>Semana</small></button>
+      <button class="nav-btn" data-target="comidas"><span>◉</span><small>Comidas</small></button>
+      <button class="nav-btn" data-target="progreso"><span>↗</span><small>Progreso</small></button>
+      <button class="nav-btn" data-target="perfil"><span>●</span><small>Perfil</small></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
