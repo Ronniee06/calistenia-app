@@ -1,18 +1,18 @@
 {
   "id": "./",
-  "name": "Calistenia App",
-  "short_name": "Calistenia",
+  "name": "Calisteniapp",
+  "short_name": "Calisteniapp",
   "description": "Plan personal de calistenia, alimentación y progreso.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080d15",
-  "theme_color": "#080d15",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
   "orientation": "portrait-primary",
   "categories": ["fitness", "health", "lifestyle"],
   "icons": [
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {"src":"icons/calisteniapp-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/calisteniapp-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }
