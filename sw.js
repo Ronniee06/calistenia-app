@@ -1,5 +1,5 @@
-const CACHE = 'calistenia-app-v3';
-const ASSETS = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE = 'calistenia-app-v20';
+const ASSETS = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./assets/brand/calisteniapp-mark.png','./assets/brand/calisteniapp-app-icon.png','./assets/exercises/upper-body-sprite.png','./assets/exercises/core-legs-sprite.png','./assets/exercises/mobility-recovery-sprite.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     caches.match(request).then(cached => cached || fetch(request).then(response => {

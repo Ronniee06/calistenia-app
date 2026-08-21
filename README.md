@@ -1,11 +1,11 @@
-# Calistenia App
+# Calisteniapp
 
-Aplicación web progresiva, mobile-first y sin dependencias externas para consultar un plan semanal de entrenamiento y tres comidas diarias, marcar ejercicios, registrar agua y guardar medidas de progreso.
+Aplicación web progresiva, mobile-first y sin dependencias frontend para consultar un plan semanal de entrenamiento y tres comidas diarias, marcar ejercicios, registrar agua y guardar medidas de progreso. Incluye registro e inicio de sesión contra la API independiente de Calisteniapp. El calendario de la pantalla principal permite pulsar cualquier día de la semana para consultar y registrar su entrenamiento, comidas e hidratación sin abandonar la vista.
 
 ## Requisitos
 
 - Un navegador moderno con soporte para service workers.
-- Python 3 para el servidor local recomendado. No hay instalación de paquetes ni proceso de compilación.
+- Node.js 22+ para el servidor local recomendado. No hay instalación de paquetes ni proceso de compilación.
 - HTTPS en producción para que Chrome permita instalar la PWA. `localhost` y `127.0.0.1` son contextos seguros durante el desarrollo.
 
 ## Ejecución local
@@ -13,10 +13,16 @@ Aplicación web progresiva, mobile-first y sin dependencias externas para consul
 Desde la raíz del proyecto:
 
 ```powershell
-python -m http.server 8080 --bind 127.0.0.1
+node dev-server.js
 ```
 
 Abrir [http://127.0.0.1:8080](http://127.0.0.1:8080). No abrir `index.html` mediante `file://`, porque así no se puede validar el service worker ni el comportamiento PWA.
+
+El servidor de desarrollo sirve el frontend y reenvía `/api/*` a la API de
+`http://127.0.0.1:3000`, por lo que debe arrancarse antes el backend siguiendo
+su `README.md`. En producción el frontend también usa `/api/v1` en el mismo
+origen. Se puede sobrescribir antes de cargar `app.js` mediante
+`window.CALISTENIAPP_API_BASE`.
 
 ## Estructura
 
@@ -33,9 +39,25 @@ calistenia-app/
 Las notas internas del proyecto y los respaldos originales se conservan sólo
 en el entorno local y están excluidos del repositorio público.
 
-## Persistencia
+## Cuenta y persistencia
 
-Los datos se guardan en una única entrada de `localStorage` llamada `calistheniaApp:v1`. Contiene la versión del esquema, checks por fecha, agua por fecha e historial de progreso. `app.js` incluye un adaptador de almacenamiento para poder reemplazar esta implementación por una API en el futuro.
+La sesión de usuario se conserva en una cookie segura `HttpOnly`: JavaScript no
+puede leerla y ninguna contraseña o token se guarda en `localStorage`. Las
+respuestas de `/api/` se excluyen expresamente de la caché del service worker.
+La aplicación permanece bloqueada hasta que `/api/v1/auth/me` confirma una
+sesión válida. Un `401`, el cierre manual o 30 minutos de inactividad vuelven a
+mostrar el acceso mediante `fetch`, sin recargar la página.
+
+Los checks de entrenamiento, vasos de agua y medidas se guardan por usuario en
+la base de datos del backend y se sincronizan al iniciar sesión, al recuperar la
+conexión y después de cada cambio. Una cola local en `localStorage`
+(`calistheniaApp:v1`) permite seguir marcando datos sin conexión; las
+operaciones pendientes se envían cuando vuelve la red.
+
+La primera sincronización importa de forma segura el progreso local anterior:
+los ejercicios completados y el máximo de agua se combinan sin borrar datos ya
+guardados en el servidor. Después, el servidor es la fuente compartida que
+permite ver el mismo progreso en móvil y ordenador.
 
 La primera carga migra las claves antiguas `fit_workout_*`, `fit_water_*` y `fit_progress` al esquema centralizado.
 

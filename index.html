@@ -1,94 +1,96 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="orange">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#080d15" />
+  <meta name="theme-color" content="#0b0b0c" />
   <meta name="description" content="Plan personal de calistenia, alimentación y progreso." />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="assets/brand/calisteniapp-app-icon.png" />
+  <link rel="apple-touch-icon" href="assets/brand/calisteniapp-app-icon.png" />
   <link rel="stylesheet" href="styles.css" />
-  <title>Calistenia App</title>
+  <title>Calisteniapp</title>
 </head>
-<body>
+<body class="auth-pending">
   <div class="app-shell">
+    <a class="skip-link" href="#appContent">Saltar al contenido</a>
     <header class="topbar">
       <div>
-        <p class="eyebrow">MI PLAN PERSONAL</p>
-        <h1>Hoy, <span id="todayLabel">miércoles</span></h1>
+        <p class="brand-mark" aria-label="Calisteniapp"><span class="brand-logo-mark" aria-hidden="true"></span><span class="brand-word">CALISTENIAPP</span></p>
+        <h1 id="dayHeading">Hoy, miércoles</h1>
       </div>
       <button class="avatar" aria-label="Abrir perfil">M</button>
     </header>
 
+    <div id="weekStrip" class="week-strip" role="group" aria-label="Ver el plan de otro día de esta semana"></div>
+
     <main id="appContent">
       <section class="screen active" data-screen="hoy">
-        <div class="hero-card">
-          <div>
-            <span class="pill">OBJETIVO</span>
-            <h2>Más músculo. Menos grasa. Más constancia.</h2>
-            <p>Entrena, come bien y registra tu progreso sin obsesionarte con el número de la báscula.</p>
+        <section class="hero-card" aria-labelledby="heroWorkoutTitle">
+          <svg class="hero-bar-art" viewBox="0 0 160 110" aria-hidden="true"><path d="M18 94V26M142 94V26M18 34h124M45 34v20M115 34v20" /></svg>
+          <div class="hero-topline">
+            <span id="sessionPill" class="pill">SESIÓN DE HOY</span>
+            <span id="heroStatus" class="hero-status">POR EMPEZAR</span>
           </div>
-          <div class="hero-stats">
-            <div><strong>69,8</strong><span>kg inicio</span></div>
-            <div><strong>20</strong><span>flexiones</span></div>
-            <div><strong>3</strong><span>comidas/día</span></div>
+          <div class="session-date-row">
+            <p id="todayLongDate" class="session-date">Tu plan de hoy</p>
+            <button id="returnTodayBtn" class="return-today-btn" type="button" hidden>Volver a hoy</button>
           </div>
-        </div>
+          <h2 id="heroWorkoutTitle">Cargando sesión…</h2>
+          <p id="heroWorkoutType" class="hero-copy">Preparando el entrenamiento</p>
+          <div class="hero-progress-row">
+            <div class="progress-track" aria-hidden="true"><span id="heroProgressBar"></span></div>
+            <strong id="todayCompletion">0%</strong>
+          </div>
+          <div class="hero-actions">
+            <button id="startWorkoutBtn" class="primary-btn" type="button">Ver ejercicios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button>
+            <span class="exercise-count"><strong id="todayExerciseCount">0</strong> ejercicios</span>
+          </div>
+        </section>
 
-        <section class="section-block">
+        <section id="workoutSection" class="section-block workout-block">
           <div class="section-title-row">
-            <div><p class="eyebrow">ENTRENAMIENTO DE HOY</p><h3 id="todayWorkoutTitle">Cargando…</h3></div>
+            <div><p class="eyebrow">ENTRENAMIENTO</p><h3 id="todayWorkoutTitle">Cargando…</h3></div>
             <span id="todayWorkoutBadge" class="status-badge">HOY</span>
           </div>
+          <div class="section-progress" aria-label="Progreso del entrenamiento"><span id="workoutProgressBar"></span></div>
           <div id="todayWorkoutList" class="check-list"></div>
         </section>
 
         <section class="section-block">
           <div class="section-title-row">
-            <div><p class="eyebrow">ALIMENTACIÓN</p><h3>3 comidas</h3></div>
-            <span class="muted">≈ 2.000–2.150 kcal</span>
+            <div><p class="eyebrow">COMBUSTIBLE</p><h3>Tus 3 comidas</h3></div>
+            <span class="muted">2.000–2.150 kcal</span>
           </div>
           <div id="todayMeals" class="meal-grid"></div>
         </section>
 
         <section class="section-block water-card">
-          <div>
-            <p class="eyebrow">HIDRATACIÓN</p>
-            <h3>Agua primero 💧</h3>
-            <p class="muted">Aquarius o Nestea pueden entrar ocasionalmente; para diario, prioriza agua.</p>
+          <div class="water-copy">
+            <span class="water-icon" aria-hidden="true">◒</span>
+            <div><p class="eyebrow">HIDRATACIÓN</p><h3>Agua primero</h3><p class="muted">Prioriza agua durante el día y el entrenamiento.</p></div>
           </div>
-          <div class="water-counter">
-            <button id="waterMinus">−</button>
-            <strong id="waterValue">0</strong>
-            <span>vasos</span>
-            <button id="waterPlus">+</button>
+          <div class="water-counter" aria-label="Vasos de agua">
+            <button id="waterMinus" type="button" aria-label="Quitar un vaso">−</button>
+            <div><strong id="waterValue">0</strong><span>vasos</span></div>
+            <button id="waterPlus" type="button" aria-label="Añadir un vaso">+</button>
           </div>
         </section>
       </section>
 
       <section class="screen" data-screen="semana">
-        <div class="section-title-row page-heading">
-          <div><p class="eyebrow">PLAN SEMANAL</p><h2>Tu semana</h2></div>
-        </div>
+        <div class="section-title-row page-heading"><div><p class="eyebrow">PLAN SEMANAL</p><h2>Tu semana</h2></div><span class="page-mark" aria-hidden="true">07</span></div>
         <div id="weekCards" class="week-grid"></div>
       </section>
 
       <section class="screen" data-screen="comidas">
-        <div class="section-title-row page-heading">
-          <div><p class="eyebrow">ALIMENTACIÓN</p><h2>3 comidas al día</h2></div>
-        </div>
-        <div class="nutrition-note">
-          <strong>Base:</strong> proteína en cada comida + verduras/fruta + carbohidrato ajustado al entrenamiento. Sin champiñones ni marisco.
-        </div>
+        <div class="section-title-row page-heading"><div><p class="eyebrow">ALIMENTACIÓN</p><h2>Comer para rendir</h2></div><span class="page-mark" aria-hidden="true">03</span></div>
+        <div class="nutrition-note"><strong>Tu base diaria</strong><span>Proteína en cada comida, verduras o fruta y carbohidrato ajustado al entrenamiento. Las cantidades son orientativas: arroz, pasta, quinoa, avena y legumbres se pesan en seco; carnes y pescados, antes de cocinar. Sin champiñones ni marisco.</span></div>
         <div id="mealPlanner" class="meal-planner"></div>
       </section>
 
       <section class="screen" data-screen="progreso">
-        <div class="section-title-row page-heading">
-          <div><p class="eyebrow">PROGRESO</p><h2>Registra tus avances</h2></div>
-        </div>
-
+        <div class="section-title-row page-heading"><div><p class="eyebrow">PROGRESO</p><h2>Tu evolución</h2></div><span class="page-mark" aria-hidden="true">↗</span></div>
         <form id="progressForm" class="progress-form">
           <label>Fecha<input type="date" id="progressDate" required></label>
           <label>Peso (kg)<input type="number" id="progressWeight" step="0.1" min="40" max="200" placeholder="69.8"></label>
@@ -97,15 +99,26 @@
           <label>Dominadas máximas<input type="number" id="progressPullups" min="0" max="100" placeholder="0"></label>
           <button type="submit" class="primary-btn">Guardar registro</button>
         </form>
-
         <div class="mini-stats" id="latestStats"></div>
         <div id="progressHistory" class="history-list"></div>
       </section>
 
       <section class="screen" data-screen="perfil">
-        <div class="section-title-row page-heading">
-          <div><p class="eyebrow">PERFIL</p><h2>Tu punto de partida</h2></div>
-        </div>
+        <div class="section-title-row page-heading"><div><p class="eyebrow">PERFIL</p><h2>Tu punto de partida</h2></div><span class="page-mark" aria-hidden="true">M</span></div>
+        <section class="account-card" aria-labelledby="accountTitle">
+          <div class="account-heading">
+            <span id="accountAvatar" class="account-avatar" aria-hidden="true">M</span>
+            <div><p class="eyebrow">TU CUENTA</p><h3 id="accountTitle">Guarda tu progreso</h3><p id="accountStatus" class="account-status" aria-live="polite">Comprobando sesión…</p></div>
+          </div>
+          <div id="accountGuestActions" class="account-actions" hidden>
+            <button id="openLoginBtn" class="primary-btn" type="button">Iniciar sesión</button>
+            <button id="openSignupBtn" class="secondary-btn" type="button">Crear cuenta</button>
+          </div>
+          <div id="accountUserActions" class="account-actions" hidden>
+            <button id="logoutBtn" class="secondary-btn" type="button">Cerrar sesión</button>
+          </div>
+          <p id="accountPrivacy" class="account-privacy">La contraseña nunca se guarda en este dispositivo.</p>
+        </section>
         <div class="profile-card">
           <div class="profile-row"><span>Edad</span><strong>25 años</strong></div>
           <div class="profile-row"><span>Altura</span><strong>170 cm</strong></div>
@@ -115,23 +128,88 @@
           <div class="profile-row"><span>Bebida principal</span><strong>Agua</strong></div>
           <div class="profile-row"><span>No te gustan</span><strong>Champiñones y marisco</strong></div>
         </div>
-        <div class="install-card">
-          <h3>Instalar como app</h3>
-          <p>Abrir desde Chrome en Android → menú ⋮ → <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</p>
-          <button id="installBtn" class="secondary-btn" hidden>Instalar PWA</button>
+        <div class="install-card theme-card">
+          <p class="eyebrow">APARIENCIA</p>
+          <h3>Elige tu energía</h3>
+          <p>El fondo permanece negro; cambian los acentos, controles y las ilustraciones de los ejercicios.</p>
+          <fieldset class="theme-options">
+            <legend class="sr-only">Tema de color</legend>
+            <label><input type="radio" name="appTheme" value="orange" checked><span class="theme-choice"><i class="theme-swatch swatch-orange"></i><strong>Naranja</strong></span></label>
+            <label><input type="radio" name="appTheme" value="lila"><span class="theme-choice"><i class="theme-swatch swatch-lila"></i><strong>Lila</strong></span></label>
+            <label><input type="radio" name="appTheme" value="verde"><span class="theme-choice"><i class="theme-swatch swatch-verde"></i><strong>Verde</strong></span></label>
+            <label><input type="radio" name="appTheme" value="azul"><span class="theme-choice"><i class="theme-swatch swatch-azul"></i><strong>Azul</strong></span></label>
+          </fieldset>
+          <p id="themeStatus" class="theme-status" aria-live="polite"></p>
         </div>
+        <div class="install-card fullscreen-card">
+          <p class="eyebrow">MODO INMERSIVO</p>
+          <h3>Entrena sin distracciones</h3>
+          <p>Oculta la interfaz del navegador. En móvil, pulsa Atrás dos veces para salir; con teclado, pulsa Escape.</p>
+          <button id="fullscreenBtn" class="secondary-btn fullscreen-btn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" /></svg>
+            <span id="fullscreenBtnLabel">Ver en pantalla completa</span>
+          </button>
+          <p id="fullscreenStatus" class="fullscreen-status" aria-live="polite"></p>
+        </div>
+        <div class="install-card"><p class="eyebrow">PWA</p><h3>Llévala al parque</h3><p>Abrir desde Chrome en Android → menú ⋮ → <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.</p><button id="installBtn" class="secondary-btn" hidden>Instalar Calisteniapp</button></div>
         <p class="disclaimer">Este plan es general y no sustituye una valoración médica o nutricional individual. Ajusta o para si aparece dolor, mareo o molestias anormales.</p>
       </section>
     </main>
 
     <nav class="bottom-nav" aria-label="Navegación principal">
-      <button class="nav-btn active" data-target="hoy"><span>⌂</span><small>Hoy</small></button>
-      <button class="nav-btn" data-target="semana"><span>▦</span><small>Semana</small></button>
-      <button class="nav-btn" data-target="comidas"><span>◉</span><small>Comidas</small></button>
-      <button class="nav-btn" data-target="progreso"><span>↗</span><small>Progreso</small></button>
-      <button class="nav-btn" data-target="perfil"><span>●</span><small>Perfil</small></button>
+      <button class="nav-btn active" data-target="hoy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M9.5 20v-6h5v6" /></svg><small>Hoy</small></button>
+      <button class="nav-btn" data-target="semana"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M7 14h2M11 14h2M15 14h2" /></svg><small>Semana</small></button>
+      <button class="nav-btn" data-target="comidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M16 3c2 2 3 5 3 9h-4V3h1ZM19 12v9" /></svg><small>Comidas</small></button>
+      <button class="nav-btn" data-target="progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3" /></svg><small>Progreso</small></button>
+      <button class="nav-btn" data-target="perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></svg><small>Perfil</small></button>
     </nav>
   </div>
+
+  <dialog id="authDialog" class="auth-dialog" aria-labelledby="authDialogTitle">
+    <div class="auth-dialog-card">
+      <div class="auth-brand"><span class="brand-logo-mark" aria-hidden="true"></span><span>CALISTENIAPP</span></div>
+      <p class="eyebrow">TU ESPACIO PERSONAL</p>
+      <h2 id="authDialogTitle">Iniciar sesión</h2>
+      <p class="auth-intro">Identifícate para acceder a tu entrenamiento y mantener tu progreso protegido.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
+        <button id="loginTab" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Entrar</button>
+        <button id="signupTab" type="button" role="tab" aria-selected="false" aria-controls="signupForm">Crear cuenta</button>
+      </div>
+      <form id="loginForm" class="auth-form" novalidate>
+        <label>Correo electrónico<input id="loginEmail" name="email" type="email" autocomplete="email" maxlength="320" required placeholder="tu@email.com"></label>
+        <label>Contraseña<input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+        <button class="primary-btn" type="submit">Entrar</button>
+      </form>
+      <form id="signupForm" class="auth-form" hidden novalidate>
+        <label>Nombre<input id="signupName" name="displayName" type="text" autocomplete="name" minlength="1" maxlength="100" required placeholder="Cómo quieres que te llamemos"></label>
+        <label>Correo electrónico<input id="signupEmail" name="email" type="email" autocomplete="email" maxlength="320" required placeholder="tu@email.com"></label>
+        <label>Contraseña<input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required aria-describedby="passwordHint"></label>
+        <small id="passwordHint">Mínimo 12 caracteres. Puedes usar una frase fácil de recordar.</small>
+        <button class="primary-btn" type="submit">Crear mi cuenta</button>
+      </form>
+      <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog id="exerciseDialog" class="exercise-dialog" aria-labelledby="exerciseDialogTitle">
+    <div class="dialog-card">
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Cerrar información del ejercicio">×</button></form>
+      <div class="dialog-heading">
+        <div id="exerciseDialogArt"></div>
+        <div><p class="eyebrow">GUÍA DEL EJERCICIO</p><h2 id="exerciseDialogTitle">Ejercicio</h2></div>
+      </div>
+      <p id="exerciseDialogSummary" class="dialog-summary"></p>
+      <div class="timing-grid" aria-label="Ritmo y descansos">
+        <div><span>RITMO DE REPETICIÓN</span><strong id="exerciseDialogTempo"></strong></div>
+        <div><span>ENTRE SERIES</span><strong id="exerciseDialogSeriesRest"></strong></div>
+        <div><span>ANTES DEL SIGUIENTE EJERCICIO</span><strong id="exerciseDialogNextRest"></strong></div>
+      </div>
+      <h3>Cómo hacerlo</h3>
+      <ol id="exerciseDialogSteps" class="dialog-steps"></ol>
+      <div class="dialog-cue"><strong>PUNTO CLAVE</strong><span id="exerciseDialogCue"></span></div>
+      <p class="dialog-safety">Haz el movimiento en un rango cómodo. Para si aparece dolor agudo, mareo o una molestia anormal.</p>
+    </div>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
