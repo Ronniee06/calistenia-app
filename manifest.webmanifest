@@ -12,8 +12,7 @@
   "orientation": "portrait-primary",
   "categories": ["fitness", "health", "lifestyle"],
   "icons": [
-    {"src":"assets/brand/calisteniapp-app-icon.png","sizes":"1254x1254","type":"image/png","purpose":"any maskable"},
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {"src":"icons/calisteniapp-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/calisteniapp-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
   ]
 }

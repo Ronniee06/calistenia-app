@@ -1,5 +1,5 @@
-const CACHE = 'calistenia-app-v20';
-const ASSETS = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./assets/brand/calisteniapp-mark.png','./assets/brand/calisteniapp-app-icon.png','./assets/exercises/upper-body-sprite.png','./assets/exercises/core-legs-sprite.png','./assets/exercises/mobility-recovery-sprite.png'];
+const CACHE = 'calistenia-app-v21';
+const ASSETS = ['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/calisteniapp-icon-192.png','./icons/calisteniapp-icon-512.png','./assets/brand/calisteniapp-mark.png','./assets/brand/calisteniapp-app-icon.png','./assets/exercises/upper-body-sprite.png','./assets/exercises/core-legs-sprite.png','./assets/exercises/mobility-recovery-sprite.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
